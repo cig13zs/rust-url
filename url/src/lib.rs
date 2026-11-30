@@ -589,6 +589,16 @@ impl Url {
             }
         }
 
+        // An empty reference (or a bare fragment) keeps the base query when
+        // joined, so name the last segment again to drop it.
+        if relative.is_empty() && self.query().is_some() && url.query().is_none() {
+            if url_filename.is_empty() {
+                relative.push_str("./");
+            } else {
+                relative.push_str(url_filename);
+            }
+        }
+
         // Query and fragment are only taken from the other URI
         if let Some(query) = url.query() {
             relative.push('?');
